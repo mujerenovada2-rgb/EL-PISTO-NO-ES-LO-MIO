@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balanza Emocional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe3da;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3em;
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5em;
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    .emoji-list {
+      width: 200px;
+      text-align: left;
+    }
+
+    .emoji-item {
+      margin-bottom: 10px;
+      cursor: grab;
+      font-size: 24px;
+    }
+
+    .balanza-container {
+      position: relative;
+      width: 600px;
+      height: 300px;
+    }
+
+    .balanza {
+      width: 100%;
+      height: 20px;
+      background-color: #593c3c;
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform-origin: center;
+      transition: transform 0.3s ease;
+    }
+
+    .soporte {
+      width: 60px;
+      height: 100px;
+      background-color: #593c3c;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -20%);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .lado {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      top: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .izquierda {
+      left: 0;
+    }
+
+    .derecha {
+      right: 0;
+    }
+
+    .emoji {
+      font-size: 28px;
+      cursor: grab;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #f08080;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Balanza Emocional</h1>
+  <h2>Lo que Creo que Gano vs Realidad</h2>
+  <div class="container">
+    <div class="emoji-list">
+      <strong>Significados:</strong><br><br>
+      🎉 Diversión<br>
+      😂 Buen humor<br>
+      👫 Compañía<br>
+      😌 Relajación<br>
+      💃 Libertad / soltura<br>
+      😎 Confianza<br>
+      🍻 Socializar<br>
+      🎶 Ambiente agradable<br>
+      😍 Sentirse aceptada<br><br>
+      💔 Relaciones rotas<br>
+      😞 Culpa<br>
+      🤕 Salud dañada<br>
+      📉 Oportunidades perdidas<br>
+      🛑 Falta de control<br>
+      👎 Mala reputación<br>
+      😴 Cansancio<br>
+      💸 Dinero perdido<br>
+      😠 Conflictos<br>
+      🚫 Dependencia
+    </div>
+
+    <div class="balanza-container">
+      <div class="balanza" id="balanza">
+        <div class="lado izquierda" id="ladoIzq" ondrop="soltar(event, 'izq')" ondragover="permitirSoltar(event)"></div>
+        <div class="lado derecha" id="ladoDer" ondrop="soltar(event, 'der')" ondragover="permitirSoltar(event)"></div>
+      </div>
+      <div class="soporte"></div>
+    </div>
+
+    <div class="emoji-list">
+      <strong>Emojis:</strong><br><br>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="1">🎉</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="1">😂</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="1">👫</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="1">😌</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="1">💃</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="1">😎</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="1">🍻</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="1">🎶</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="1">😍</span><br>
+
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">💔</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">😞</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">🤕</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">📉</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">🛑</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">👎</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">😴</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">💸</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">😠</span>
+      <span class="emoji" draggable="true" ondragstart="empezarArrastrar(event)" data-peso="3">🚫</span>
+    </div>
+  </div>
+
+  <button onclick="reiniciar()">Reiniciar</button>
+
+  <script>
+    let emojiArrastrado;
+
+    function empezarArrastrar(e) {
+      emojiArrastrado = e.target.cloneNode(true);
+    }
+
+    function permitirSoltar(e) {
+      e.preventDefault();
+    }
+
+    function soltar(e, lado) {
+      e.preventDefault();
+      const destino = lado === 'izq' ? document.getElementById('ladoIzq') : document.getElementById('ladoDer');
+      destino.appendChild(emojiArrastrado);
+      actualizarBalanza();
+    }
+
+    function actualizarBalanza() {
+      const izq = document.getElementById('ladoIzq');
+      const der = document.getElementById('ladoDer');
+      const balanza = document.getElementById('balanza');
+
+      let pesoIzq = 0;
+      let pesoDer = 0;
+
+      izq.querySelectorAll('.emoji').forEach(e => pesoIzq += parseInt(e.dataset.peso));
+      der.querySelectorAll('.emoji').forEach(e => pesoDer += parseInt(e.dataset.peso));
+
+      const inclinacion = Math.max(Math.min((pesoDer - pesoIzq) * 5, 30), -30);
+      balanza.style.transform = `rotate(${inclinacion}deg)`;
+    }
+
+    function reiniciar() {
+      document.getElementById('ladoIzq').innerHTML = '';
+      document.getElementById('ladoDer').innerHTML = '';
+      document.getElementById('balanza').style.transform = 'rotate(0deg)';
+    }
+  </script>
+</body>
+</html>
